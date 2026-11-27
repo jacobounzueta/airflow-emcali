@@ -1,0 +1,11 @@
+== logs clave ==
+### validar_bronze
+{"timestamp":"2026-11-27T02:54:10.525807Z","level":"info","event":"Bronze validado: {\"documentos\": 478, \"wrappers\": 478, \"renders\": 166, \"html_sobrantes\": 0, \"sobrantes_ejemplo\": [], \"secciones\": 24}","logger":"task.stdout"}
+### transformar_a_silver
+{"timestamp":"2026-11-27T02:54:18.534743Z","level":"info","event":"Silver generado: {\"documentos\": 478, \"palabras\": 167072, \"coincidencias_sha256\": 478, \"discrepancias_sha256\": 0, \"discrepancias_ejemplo\": []}","logger":"task.stdout"}
+### integrar_a_gold
+{"timestamp":"2026-11-27T02:54:19.630749Z","level":"info","event":"Gold generado: {\"documentos\": 478, \"registros_indice\": 478, \"documentos_gold\": 478, \"indice_bytes\": 502808}","logger":"task.stdout"}
+### verificar_calidad
+{"timestamp":"2026-11-27T02:54:20.645770Z","level":"info","event":"Calidad: {\"documentos\": 478, \"palabras\": 167072, \"min_palabras\": 16, \"vacios\": 0, \"cortos\": 0, \"duplicados_grupos\": 4, \"duplicados_ejemplo\": [[\"acueducto/acueducto\", \"acueducto/acueducto-y-alcantarillado\"], [\"informacion-sobre-decisiones-que-puede-afectar-al-publico/informacion-sobre-decisiones-que-puede-afectar-al-publico\", \"transparencia/informacion-sobre-decisiones-que-puede-afectar-al-publico\"], [\"inicio/inicio\", \"portada/inicio\"], [\"notificaciones-actos-administrativos/notificaciones-actos-administrativos\", \"transparencia/notificaciones-actos-administrativos\"]], \"silver_files\": 478, \"gold_files\": 478, \"indice_registros\": 478}","logger":"task.stdout"}
+### cargar_datawarehouse
+{"timestamp":"2026-11-27T02:54:21.822211Z","level":"info","event":"Warehouse cargado: {\"load_id\": 3, \"dag_run_id\": \"manual__2026-11-27T02:54:09.761192+00:00\", \"documentos\": 478, \"secciones\": 24, \"palabras\": 167072}","logger":"task.stdout"}

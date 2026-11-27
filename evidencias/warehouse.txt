@@ -1,0 +1,64 @@
+== warehouse ==
+                          Table "emcali.documents"
+     Column     |           Type           | Collation | Nullable | Default 
+----------------+--------------------------+-----------+----------+---------
+ section        | text                     |           | not null | 
+ slug           | text                     |           | not null | 
+ title          | text                     |           | not null | 
+ source_url     | text                     |           | not null | 
+ canonical_url  | text                     |           |          | 
+ description    | text                     |           |          | 
+ render         | text                     |           |          | 
+ language       | text                     |           |          | 
+ word_count     | integer                  |           | not null | 
+ content_sha256 | character(64)            |           | not null | 
+ body           | text                     |           | not null | 
+ captured_at    | timestamp with time zone |           |          | 
+ loaded_at      | timestamp with time zone |           | not null | now()
+Indexes:
+    "documents_pkey" PRIMARY KEY, btree (section, slug)
+    "idx_documents_section" btree (section)
+    "idx_documents_sha" btree (content_sha256)
+Foreign-key constraints:
+    "documents_section_fkey" FOREIGN KEY (section) REFERENCES sections(section)
+
+ docs | secciones | palabras 
+------+-----------+----------
+  478 |        24 |   167072
+(1 row)
+
+                          section                          | docs | palabras 
+-----------------------------------------------------------+------+----------
+ noticias                                                  |  310 |   110971
+ transparencia                                             |   70 |    19537
+ atencion-y-servicio-a-la-ciudadania                       |   21 |     6306
+ energia                                                   |   20 |     5746
+ acueducto                                                 |   18 |     7994
+ telco                                                     |   17 |     3554
+ sostenibilidad                                            |    5 |     2431
+ about                                                     |    1 |      538
+ canal-digital                                             |    1 |      234
+ declaracion-de-conformidad-de-accesibilidad-y-usabilidad  |    1 |     1604
+ indicadores-atencion-fisica                               |    1 |      578
+ indicadores-pqr                                           |    1 |      110
+ informacion-contractual                                   |    1 |       38
+ informacion-sobre-decisiones-que-puede-afectar-al-publico |    1 |      200
+ inicio                                                    |    1 |      551
+ mapa-sitio                                                |    1 |      991
+ notificaciones-actos-administrativos                      |    1 |      112
+ politicas-derechos-autor                                  |    1 |       23
+ portada                                                   |    1 |      551
+ proteccion-de-datos-personales                            |    1 |     2556
+ superciudadano                                            |    1 |      415
+ tablas-de-retencion-documental                            |    1 |       30
+ terminos-condiciones-uso-factura-digital                  |    1 |     1015
+ transformacion-emcali                                     |    1 |      987
+(24 rows)
+
+ load_id |                dag_run_id                | documentos | palabras | estado |          started_at           |          finished_at          
+---------+------------------------------------------+------------+----------+--------+-------------------------------+-------------------------------
+       3 | manual__2026-11-27T02:54:09.761192+00:00 |        478 |   167072 | ok     | 2026-11-27 02:54:21.811368+00 | 2026-11-27 02:54:21.811778+00
+       2 | manual__2026-11-27T02:48:03.577757+00:00 |        478 |   167072 | ok     | 2026-11-27 02:48:17.035169+00 | 2026-11-27 02:48:17.035169+00
+       1 | manual__2026-11-27T02:45:38.491138+00:00 |         30 |    23340 | ok     | 2026-11-27 02:45:45.263942+00 | 2026-11-27 02:45:45.263942+00
+(3 rows)
+

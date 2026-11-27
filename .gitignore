@@ -1,0 +1,18 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Generado en ejecución
+logs/*
+!logs/.gitkeep
+config/airflow.cfg
+data/silver/
+data/gold/
+data_full/*
+!data_full/.gitkeep
+
+# Evidencias temporales
+evidencias/*.tmp

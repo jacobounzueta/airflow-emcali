@@ -1,0 +1,15 @@
+== imagenes ==
+CONTAINER                                REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+airflow-emcali-airflow-apiserver-1       airflow-emcali      3.3.2               linux/amd64         580277ab6c49        3.19GB              13 minutes ago
+airflow-emcali-airflow-dag-processor-1   airflow-emcali      3.3.2               linux/amd64         580277ab6c49        3.19GB              13 minutes ago
+airflow-emcali-airflow-init-1            airflow-emcali      3.3.2               linux/amd64         580277ab6c49        3.19GB              13 minutes ago
+airflow-emcali-airflow-scheduler-1       airflow-emcali      3.3.2               linux/amd64         580277ab6c49        3.19GB              13 minutes ago
+airflow-emcali-airflow-triggerer-1       airflow-emcali      3.3.2               linux/amd64         580277ab6c49        3.19GB              13 minutes ago
+airflow-emcali-airflow-worker-1          airflow-emcali      3.3.2               linux/amd64         580277ab6c49        3.19GB              13 minutes ago
+airflow-emcali-postgres-1                postgres            16                  linux/amd64         ce8115080264        661MB               2 days ago
+airflow-emcali-redis-1                   redis               7.2-bookworm        linux/amd64         8ee762cfc4d7        166MB               2 days ago
+emcali-warehouse                         postgres            16                  linux/amd64         ce8115080264        661MB               2 days ago
+airflow-emcali:3.3.2 | airflow-emcali@sha256:580277ab6c495999bbf3ea5e4e2e5de969c06e81dcf97a7cb31c31342a718515
+postgres:16 | postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+redis:7.2-bookworm | redis@sha256:8ee762cfc4d740ebe5f1371b108487a129cf5fd68b40156d183fc17f0ae512dc
+postgres:16 | postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a

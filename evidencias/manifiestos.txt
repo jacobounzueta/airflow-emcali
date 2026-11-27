@@ -1,0 +1,3 @@
+== manifiestos ==
+data/manifest.json -> 30 docs, 22 renders, 4.31 MB
+data_full/manifest.json -> 478 docs, 166 renders, 47.94 MB

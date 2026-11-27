@@ -1,0 +1,2 @@
+# Directorio para los 478 documentos del corpus completo (no se versiona).
+# Genera su contenido con: python3 scripts/importar_corpus.py --modo full
