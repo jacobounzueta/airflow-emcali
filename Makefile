@@ -1,5 +1,6 @@
 SHELL := /bin/bash
 COMPOSE := docker compose
+CORPUS_DIR ?= ../emcali-corpus/data
 
 .PHONY: help build init up down ps logs trigger unpause run sample full dw warehouse clean lint
 
@@ -9,7 +10,7 @@ help:
 	@echo "  make init       Inicializa la metadata DB y el usuario admin"
 	@echo "  make up         Levanta Airflow + warehouse"
 	@echo "  make sample     Usa la muestra de 30 documentos (por defecto)"
-	@echo "  make full       Importa los 478 documentos y reinicia con data_full"
+	@echo "  make full       Importa los 478 documentos (CORPUS_DIR=...)"
 	@echo "  make trigger    Dispara el DAG emcali_medallion_etl"
 	@echo "  make run        Despausa y dispara el DAG"
 	@echo "  make dw         Consulta el warehouse desde el contenedor"
@@ -42,7 +43,7 @@ sample:
 	EMCALI_DATA_DIR=/opt/airflow/emcali/data $(COMPOSE) up -d --force-recreate
 
 full:
-	python3 scripts/importar_corpus.py --modo full
+	python3 scripts/importar_corpus.py --modo full --origen $(CORPUS_DIR)
 	EMCALI_DATA_DIR=/opt/airflow/emcali/data_full $(COMPOSE) up -d --force-recreate
 
 unpause:

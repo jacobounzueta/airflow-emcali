@@ -71,7 +71,8 @@ make up                       # Airflow + warehouse
 make trigger
 
 # Corpus completo de 478 documentos
-make full
+# (CORPUS_DIR debe apuntar a la carpeta data/ del repo emcali-corpus)
+make full CORPUS_DIR=/ruta/a/emcali-corpus/data
 make trigger
 ```
 
@@ -148,6 +149,9 @@ siempre el manifiesto activo (muestra o corpus completo).
 - `data_full/` (local, ignorado): 478 documentos y 166 renders, ~54 MB.
 - El DAG lee `EMCALI_DATA_DIR` (por defecto `/opt/airflow/emcali/data`). `make full`
   recrea los contenedores con `/opt/airflow/emcali/data_full`.
+- La importación usa `--origen` (o `CORPUS_DIR`). Por defecto espera el repo como
+  hermano (`../emcali-corpus/data`); si no, indica la ruta:
+  `make full CORPUS_DIR=/ruta/a/emcali-corpus/data`.
 
 ## Relación con la guía del profesor
 

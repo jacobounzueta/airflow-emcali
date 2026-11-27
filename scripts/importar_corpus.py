@@ -12,13 +12,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
 PROYECTO = Path(__file__).resolve().parents[1]
 ORIGEN_POR_DEFECTO = Path(
-    "/mnt/c/Users/Jacobo/Documents/TAModelos/emcali_repo/data"
+    os.getenv("EMCALI_CORPUS_DIR", "../emcali-corpus/data")
 )
 CAMPOS = (
     "title",
