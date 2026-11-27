@@ -16,3 +16,6 @@ data_full/*
 
 # Evidencias temporales
 evidencias/*.tmp
+
+# Configuracion local de Engram
+.engram/
